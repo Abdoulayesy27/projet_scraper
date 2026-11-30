@@ -1,5 +1,6 @@
 import os
 import re
+import shutil
 import time
 from selenium import webdriver
 from selenium.webdriver.common.by import By
@@ -12,15 +13,28 @@ from database.db_manager import init_db, insert_book, load_data
 RATING_MAP = {'One': 1, 'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5}
 
 def get_driver():
+    """Configure et retourne une instance Chrome/Chromium headless compatible en local et sur Streamlit Cloud."""
     options = Options()
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
+    options.add_argument("--disable-features=NetworkService")
+    options.add_argument("--window-size=1920,1080")
 
-    if os.path.exists("/usr/bin/chromium-driver"):
-        return webdriver.Chrome(service=Service("/usr/bin/chromium-driver"), options=options)
-    return webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    # 1. Détection de Chromium sur Streamlit Cloud (Linux)
+    chromium_path = shutil.which("chromium") or "/usr/bin/chromium"
+    chromedriver_path = shutil.which("chromedriver") or "/usr/bin/chromedriver"
+
+    if os.path.exists(chromium_path) and os.path.exists(chromedriver_path):
+        options.binary_location = chromium_path
+        service = Service(executable_path=chromedriver_path)
+        return webdriver.Chrome(service=service, options=options)
+
+    # 2. En local sous Windows / Mac (VS Code)
+    service = Service(ChromeDriverManager().install())
+    return webdriver.Chrome(service=service, options=options)
+
 
 def clean_num(text):
     if not text:
