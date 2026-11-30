@@ -7,7 +7,7 @@ def show_evaluation_view():
 
     # Vos URLs de formulaires
     KOBO_URL = "https://ee.kobotoolbox.org/x/3eiHrQDy" # Remplacez par votre URL Kobo
-    GFORMS_URL = "https://docs.google.com/forms/d/e/.../viewform?embedded=true"
+    GFORMS_URL = "https://forms.gle/WJStNTyLEEdPq9Cj9"
     GFORMS_LINK = "https://docs.google.com/forms/d/e/.../viewform"
 
     tab_choice = st.radio(
