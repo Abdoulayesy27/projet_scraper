@@ -6,9 +6,9 @@ def show_evaluation_view():
     st.caption("Renseignez l'un des formulaires intégrés ci-dessous pour soumettre votre évaluation.")
 
     # Vos URLs de formulaires
-    KOBO_URL = "https://ee.kobotoolbox.org/x/3eiHrQDy" # Remplacez par votre URL Kobo
+    KOBO_URL = "https://ee.kobotoolbox.org/x/3eiHrQDy" #lien direct vers KoboToolbox
     GFORMS_URL = "https://forms.gle/WJStNTyLEEdPq9Cj9"
-    GFORMS_LINK = "https://docs.google.com/forms/d/e/.../viewform"
+    GFORMS_LINK = "https://forms.gle/WJStNTyLEEdPq9Cj9"  # Lien direct vers Google Forms
 
     tab_choice = st.radio(
         "Sélectionnez le formulaire à afficher :",
