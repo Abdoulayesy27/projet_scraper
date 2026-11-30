@@ -20,7 +20,7 @@ def get_driver():
     options.add_argument("--disable-features=NetworkService")
     options.add_argument("--window-size=1920,1080")
 
-    # 1. Détection de Chromium sur Streamlit Cloud (Linux)
+    # 1. Détection de Chromium sur Streamlit Cloud 
     chromium_path = shutil.which("chromium") or "/usr/bin/chromium"
     chromedriver_path = shutil.which("chromedriver") or "/usr/bin/chromedriver"
 
@@ -29,7 +29,7 @@ def get_driver():
         service = Service(executable_path=chromedriver_path)
         return webdriver.Chrome(service=service, options=options)
 
-    # 2. En local sous Windows / Mac (VS Code)
+    # 2. En local sous Windows (VS Code)
     service = Service(ChromeDriverManager().install())
     return webdriver.Chrome(service=service, options=options)
 
@@ -57,9 +57,7 @@ def scrape_gaaraas(max_pages=100, progress_bar=None, status_text=None):
             driver.get(url)
             time.sleep(0.8)
 
-            containers = driver.find_elements(
-                By.CSS_SELECTOR, "div.listing-card, div.car-item, article, div[class*='card']"
-            )
+            containers = driver.find_elements(By.CSS_SELECTOR, "a[href*='/ad/'], div.listing-card")
             if not containers:
                 continue
 
@@ -67,7 +65,7 @@ def scrape_gaaraas(max_pages=100, progress_bar=None, status_text=None):
                 try:
                     title_text = ""
                     try:
-                        title_text = container.find_element(By.CSS_SELECTOR, "h2, h3, .title, a[class*='title']").text.strip()
+                        title_text = container.find_element(By.CSS_SELECTOR, " span, h4, a[class*='title']").text.strip()
                     except Exception:
                         pass
 
@@ -85,14 +83,14 @@ def scrape_gaaraas(max_pages=100, progress_bar=None, status_text=None):
 
                     # V4 Prix
                     try:
-                        p_elem = container.find_element(By.CSS_SELECTOR, ".price, [class*='price']")
+                        p_elem = container.find_element(By.CSS_SELECTOR, "span.price, [class*='price']")
                         price = float(clean_int(p_elem.text))
                     except Exception:
                         price = 0.0
 
                     # V5 Kilométrage
                     try:
-                        km_elem = container.find_element(By.XPATH, ".//*[contains(text(), 'km') or contains(text(), 'KM')]")
+                        km_elem = container.find_element(By.XPATH, "/html/body/main/div/div/div/div[2]/a[1]/div[5]/div[2]/div[1]/div[2]/div/div")
                         mileage = clean_int(km_elem.text)
                     except Exception:
                         mileage = 0
@@ -102,8 +100,7 @@ def scrape_gaaraas(max_pages=100, progress_bar=None, status_text=None):
                     try:
                         t_elem = container.find_element(
                             By.XPATH,
-                            ".//*[contains(translate(text(), 'MANUELLE', 'manuelle'), 'manuelle') or "
-                            "contains(translate(text(), 'AUTOMATIQUE', 'automatique'), 'automatique')]"
+                            "/html/body/main/div/div/div/div[2]/a[1]/div[5]/div[2]/div[2]/div[2]/span or "
                         )
                         t_text = t_elem.text.lower()
                         transmission = "Automatique" if "auto" in t_text else "Manuelle"
@@ -113,7 +110,7 @@ def scrape_gaaraas(max_pages=100, progress_bar=None, status_text=None):
                     # V7 Région
                     region = "Dakar"
                     try:
-                        loc_elem = container.find_element(By.CSS_SELECTOR, ".location, .region, [class*='location']")
+                        loc_elem = container.find_element(By.CSS_SELECTOR, "div.location, .region, [class*='location']")
                         region = loc_elem.text.strip()
                     except Exception:
                         pass
