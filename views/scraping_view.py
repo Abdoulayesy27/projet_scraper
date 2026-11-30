@@ -8,7 +8,7 @@ def show_scraping_view():
     st.caption("Collecte automatisée via navigateur sans l'utilisation de BeautifulSoup.")
 
     # Paramètres d'entrée
-    col_src, col_pg = st.columns()
+    col_src, col_pg = st.columns(2)
     with col_src:
         target_source = st.selectbox(
             "Source à scraper :",
