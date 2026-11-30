@@ -1,0 +1,5 @@
+contenant streamlit, 
+pandas, 
+plotly, 
+selenium, 
+webdriver-manager
