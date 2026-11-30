@@ -57,7 +57,7 @@ def scrape_gaaraas(max_pages=100, progress_bar=None, status_text=None):
             driver.get(url)
             time.sleep(0.8)
 
-            containers = driver.find_elements(By.CSS_SELECTOR, "a[href*='/ad/'], div.listing-card")
+            containers = driver.find_elements(By.CSS_SELECTOR, "a.next_page")
             if not containers:
                 continue
 
